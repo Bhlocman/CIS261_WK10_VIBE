@@ -76,11 +76,25 @@ def save_students(students):
         return False
 
 
-def display(records):
+def display_records(records):
     if not records:
-        print("No matching students found.")
+        print("Student not found.")
+    for s in records:
+        print(f"Student Name: {s.name}")
+        print(f"Student ID: {s.student_id}")
+        for number, value in enumerate(s.scores, 1):
+            print(f"Test {number}: {value:.2f}")
+        print(f"Average Score: {s.average:.2f}")
+        print(f"Letter Grade: {s.grade}")
+        print("-" * 40)
+
+
+def display_table(records):
+    if not records:
+        print("No students found.")
         return
     print(f"{'Name':20} {'ID':10}   Test1   Test2   Test3  Average  Grade")
+    print("-" * 70)
     for s in records:
         tests = " ".join(f"{x:7.2f}" for x in s.scores)
         print(f"{s.name:20} {s.student_id:10} {tests} {s.average:8.2f}  {s.grade}")
@@ -115,14 +129,14 @@ Student Record Management System
             add_student(students)
         elif choice == "2":
             sid = input("Enter student ID: ").strip()
-            display([students[sid]] if sid in students else [])
+            display_records([students[sid]] if sid in students else [])
         elif choice == "3":
-            display(students.values())
+            display_table(students.values())
         elif choice == "4":
             statistics(students)
         elif choice == "5":
             key = input("Enter student name: ").strip().lower()
-            display([s for s in students.values() if key and key in s.name.lower()])
+            display_records([s for s in students.values() if key and key in s.name.lower()])
         elif choice == "6":
             save_students(students)
         elif choice in ("7", "ESC", "\x1b"):
